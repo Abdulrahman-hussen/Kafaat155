@@ -1,0 +1,7 @@
+# dashboard files are not content-hashed: always check for a newer copy
+<IfModule mod_expires.c>
+  ExpiresActive Off
+</IfModule>
+<IfModule mod_headers.c>
+  Header set Cache-Control "no-cache"
+</IfModule>
