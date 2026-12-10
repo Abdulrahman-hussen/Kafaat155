@@ -33,7 +33,10 @@
   async function start() {
     try {
       const s = await api("state");
-      if (s.setup) show("#setupForm");
+      if (s.setup) {
+        $("#codeBox").hidden = !s.needCode; $("#sCode").required = !!s.needCode;
+        show("#setupForm"); (s.needCode ? $("#sCode") : $("#sPw")).focus();
+      }
       else if (!s.loggedIn) { show("#loginForm"); $("#lPw").focus(); }
       else await loadApp();
     } catch (e) { $("#loading").textContent = e.message; }

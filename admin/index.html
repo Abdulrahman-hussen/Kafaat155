@@ -29,8 +29,11 @@
     <!-- first time: create the password with the one-time setup code -->
     <form class="card auth" id="setupForm" hidden autocomplete="off">
       <h2>إنشاء كلمة السر</h2>
-      <p class="help">أول مرة بس. افتح <b>مدير الملفات</b> في هوستنجر، وادخل المجلد <code>kafaat_data</code> اللي جنب <code>public_html</code>، وافتح الملف <code>setup_code.txt</code>. انسخ الرمز اللي فيه وحطه هنا.</p>
-      <label>رمز الإعداد<input id="sCode" required autocomplete="off" dir="ltr" /></label>
+      <p class="help">أول مرة بس: اختر كلمة السر اللي بتدخل فيها لوحة التحكم بعدين.</p>
+      <div id="codeBox" class="codebox">
+        <p class="help">افتح <b>مدير الملفات</b> في هوستنجر، وادخل المجلد <code>kafaat_data</code> اللي جنب <code>public_html</code>، وافتح الملف <code>setup_code.txt</code>. انسخ الرمز اللي فيه وحطه هنا.</p>
+        <label>رمز الإعداد<input id="sCode" autocomplete="off" dir="ltr" /></label>
+      </div>
       <label>كلمة السر الجديدة (8 أحرف أو أكثر)<input id="sPw" type="password" required minlength="8" autocomplete="new-password" dir="ltr" /></label>
       <label>أعد كتابة كلمة السر<input id="sPw2" type="password" required minlength="8" autocomplete="new-password" dir="ltr" /></label>
       <button class="btn" type="submit">حفظ والدخول</button>
