@@ -1,0 +1,10 @@
+# dashboard API: only the two endpoints are reachable
+<Files "_lib.php">
+  Require all denied
+</Files>
+<IfModule mod_expires.c>
+  ExpiresActive Off
+</IfModule>
+<IfModule mod_headers.c>
+  Header always set Cache-Control "no-store"
+</IfModule>

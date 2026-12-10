@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>لوحة التحكم — درب الرؤية 115</title>
+  <link rel="icon" type="image/svg+xml" href="../brand/kafaat_logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./admin.css" />
+</head>
+<body>
+  <!-- owner's dashboard (2026-12-10): prices, statuses, shop areas and the contact numbers of the site -->
+  <header class="top">
+    <img src="../brand/kafaat_logo.svg" alt="" class="logo" />
+    <div class="ttl"><h1>لوحة التحكم</h1><span>درب الرؤية 115</span></div>
+    <div class="top-actions" id="topActions" hidden>
+      <a class="lnk" href="../" target="_blank" rel="noopener">عرض الموقع ↗</a>
+      <button type="button" class="lnk" id="btnPw">تغيير كلمة السر</button>
+      <button type="button" class="lnk" id="btnOut">تسجيل خروج</button>
+    </div>
+  </header>
+
+  <main>
+    <p class="msg" id="loading">جاري التحميل…</p>
+
+    <!-- first time: create the password with the one-time setup code -->
+    <form class="card auth" id="setupForm" hidden autocomplete="off">
+      <h2>إنشاء كلمة السر</h2>
+      <p class="help">أول مرة بس. افتح <b>مدير الملفات</b> في هوستنجر، وادخل المجلد <code>kafaat_data</code> اللي جنب <code>public_html</code>، وافتح الملف <code>setup_code.txt</code>. انسخ الرمز اللي فيه وحطه هنا.</p>
+      <label>رمز الإعداد<input id="sCode" required autocomplete="off" dir="ltr" /></label>
+      <label>كلمة السر الجديدة (8 أحرف أو أكثر)<input id="sPw" type="password" required minlength="8" autocomplete="new-password" dir="ltr" /></label>
+      <label>أعد كتابة كلمة السر<input id="sPw2" type="password" required minlength="8" autocomplete="new-password" dir="ltr" /></label>
+      <button class="btn" type="submit">حفظ والدخول</button>
+      <p class="err" id="setupErr"></p>
+    </form>
+
+    <form class="card auth" id="loginForm" hidden>
+      <h2>تسجيل الدخول</h2>
+      <label>كلمة السر<input id="lPw" type="password" required autocomplete="current-password" dir="ltr" /></label>
+      <button class="btn" type="submit">دخول</button>
+      <p class="err" id="loginErr"></p>
+    </form>
+
+    <div id="app" hidden>
+      <section class="card">
+        <h2>أرقام التواصل</h2>
+        <p class="help">تطلع في صفحة كل شقة ومحل. رقم الواتساب بالصيغة الدولية بدون + أو أصفار في البداية، مثل <span dir="ltr">9665XXXXXXXX</span>.</p>
+        <div class="row2">
+          <label>واتساب<input id="cWa" lang="en" inputmode="numeric" dir="ltr" placeholder="9665XXXXXXXX" /></label>
+          <label>رقم الاتصال<input id="cPh" lang="en" inputmode="tel" dir="ltr" placeholder="05XXXXXXXX" /></label>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="sec-head">
+          <h2>الوحدات</h2>
+          <div class="counts" id="counts"></div>
+        </div>
+        <div class="filters">
+          <label>الدور<select id="fFloor"><option value="">الكل</option></select></label>
+          <label>النوع<select id="fType"><option value="">الكل</option></select></label>
+          <label>الحالة<select id="fStatus"><option value="">الكل</option><option value="available">متاحة</option><option value="reserved">محجوزة</option><option value="sold">مباعة</option></select></label>
+          <label>بحث<input id="fSearch" placeholder="اسم الوحدة مثل 3-5" /></label>
+        </div>
+        <div class="bulk" id="bulk" hidden>
+          <b id="bulkN"></b>
+          <label>الحالة<select id="bStatus"><option value="">—</option><option value="available">متاحة</option><option value="reserved">محجوزة</option><option value="sold">مباعة</option></select></label>
+          <label>السعر<input id="bPrice" type="number" lang="en" min="0" step="1000" dir="ltr" /></label>
+          <button type="button" class="btn sm" id="bApply">طبّق على المحدد</button>
+          <button type="button" class="lnk" id="bClear">إلغاء التحديد</button>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr>
+              <th><input type="checkbox" id="selAll" aria-label="تحديد الكل" /></th>
+              <th>الوحدة</th><th>الدور</th><th>النوع</th><th>المساحة م²</th><th>السعر (ريال)</th><th>الحالة</th>
+            </tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="savebar" id="saveBar" hidden>
+    <span id="dirtyN"></span>
+    <button type="button" class="lnk light" id="btnUndo">تراجع عن التغييرات</button>
+    <button type="button" class="btn" id="btnSave">حفظ التغييرات</button>
+  </div>
+  <div class="toast" id="toast" hidden></div>
+
+  <dialog id="pwDlg">
+    <form method="dialog" id="pwForm" class="auth">
+      <h2>تغيير كلمة السر</h2>
+      <label>كلمة السر الحالية<input id="pOld" type="password" required autocomplete="current-password" dir="ltr" /></label>
+      <label>كلمة السر الجديدة (8 أحرف أو أكثر)<input id="pNew" type="password" required minlength="8" autocomplete="new-password" dir="ltr" /></label>
+      <label>أعد كتابتها<input id="pNew2" type="password" required minlength="8" autocomplete="new-password" dir="ltr" /></label>
+      <div class="dlg-btns"><button class="btn" id="pOk" value="ok">حفظ</button><button class="lnk" value="cancel" formnovalidate>إلغاء</button></div>
+      <p class="err" id="pwErr"></p>
+    </form>
+  </dialog>
+  <script src="./admin.js"></script>
+</body>
+</html>

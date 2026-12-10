@@ -14,8 +14,9 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <!-- intro plays once per browser session; ?intro forces it again -->
   <script>try{if(!/[?&]intro\b/.test(location.search)&&(sessionStorage.getItem("k155-intro")||matchMedia("(prefers-reduced-motion: reduce)").matches))document.documentElement.classList.add("no-intro")}catch(e){}</script>
-  <script type="module" crossorigin src="./assets/index-D2dhL8Ey.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-P1bs1D2b.css">
+  <script type="module" crossorigin src="./assets/index-fscf68ju.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three.module-BkGbL8XW.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-Cpb27CeZ.css">
 </head>
 <body>
   <div class="intro" id="intro">
@@ -134,6 +135,7 @@
           <p class="hero-label"><b>مخطط ثلاثي الأبعاد</b><span>اسحب للتدوير · اضغط للتكبير</span></p>
         </div>
         <div class="plan-cards" id="uPlans">
+          <button class="int-card tour-card" id="uTour" type="button" hidden><img id="uTourImg" alt="" loading="lazy" /><span>جولة 360° داخل الشقة</span></button>
           <button class="int-card" id="uPlanBtn" type="button"><img class="plan-img" id="uPlan" alt="مخطط الشقة" /><span>المخطط</span></button>
           <button class="int-card" id="uTop" type="button"><img id="uTopImg" alt="" loading="lazy" /><span>المخطط من الأعلى</span></button>
         </div>
@@ -141,6 +143,7 @@
           <button class="btn" id="uShow" type="button">اعرضها على المبنى</button>
           <button class="btn ghost" id="uFloor" type="button">مخطط الدور</button>
           <a class="btn wa" id="uWhats" target="_blank" rel="noopener" hidden>تواصل واتساب</a>
+          <a class="btn call" id="uCall" hidden>اتصال</a>
         </div>
       </div>
     </aside>
@@ -167,6 +170,7 @@
       <div class="tabs" role="tablist">
         <button type="button" role="tab" data-tab="spin" aria-selected="true">مخطط ثلاثي الأبعاد</button>
         <button type="button" role="tab" data-tab="top" aria-selected="false">المخطط من الأعلى</button>
+        <button type="button" role="tab" data-tab="tour" aria-selected="false" id="tabTour" hidden>جولة 360°</button>
       </div>
       <button class="close" type="button" data-close aria-label="إغلاق">✕</button>
     </div>
@@ -187,6 +191,7 @@
         <img class="top-img" id="topImg" alt="المخطط ثلاثي الأبعاد للشقة" />
         <div class="int-labels" id="topLabels"></div>
       </div>
+      <div class="tour-wrap" id="tourWrap" hidden></div>
     </div>
     <p class="muted int-note">الأثاث والديكور للتوضيح فقط</p>
   </dialog>
