@@ -15,6 +15,8 @@ RedirectMatch 404 /\.git
 AddType model/gltf-binary .glb
 AddType application/json .json
 AddType image/jpeg .jpg
+# 360 tour pictures: JPEGs named .bin so the CDN does not shrink them to 1600 px (see src/tour.js)
+AddType application/octet-stream .bin
 
 # Compression for text assets
 <IfModule mod_deflate.c>
@@ -27,6 +29,7 @@ AddType image/jpeg .jpg
   ExpiresByType image/jpeg "access plus 30 days"
   ExpiresByType image/png "access plus 30 days"
   ExpiresByType model/gltf-binary "access plus 7 days"
+  ExpiresByType application/octet-stream "access plus 30 days"
   ExpiresByType application/javascript "access plus 1 year"
   ExpiresByType text/css "access plus 1 year"
   ExpiresByType application/json "access plus 5 minutes"
