@@ -9,13 +9,13 @@
   "mapUrl": "",
   "currency": "ريال",
   "interiors": {
-    "T1": { "base": "interiors/T1", "frames": 36 },
-    "T6": { "base": "interiors/T1", "frames": 36 },
-    "T2": { "base": "interiors/T2", "frames": 36 },
-    "T5": { "base": "interiors/T2", "frames": 36 },
-    "T3": { "base": "interiors/T3", "frames": 36 },
-    "T4": { "base": "interiors/T3", "frames": 36 },
-    "ANNEX": { "base": "interiors/ANNEX", "frames": 36 }
+    "T1": { "base": "interiors/T1", "frames": 36, "tour": true },
+    "T6": { "base": "interiors/T1", "frames": 36, "tour": true },
+    "T2": { "base": "interiors/T2", "frames": 36, "tour": true },
+    "T5": { "base": "interiors/T2", "frames": 36, "tour": true },
+    "T3": { "base": "interiors/T3", "frames": 36, "tour": true },
+    "T4": { "base": "interiors/T3", "frames": 36, "tour": true },
+    "ANNEX": { "base": "interiors/ANNEX", "frames": 36, "tour": true }
   },
   "floor3d": { "base": "interiors/FLOOR", "frames": 36 },
   "features": ["دخول ذكي", "أسقف مرتفعة", "كرسي معلق", "خزانات منفصلة", "تشطيبات مودرن", "مرش مطري", "موقف خاص", "4 مصاعد"],
