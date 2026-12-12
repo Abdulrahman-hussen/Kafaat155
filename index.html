@@ -11,12 +11,15 @@
   <meta property="og:description" content="عرض تفاعلي ثلاثي الأبعاد لمشروع درب الرؤية 115 - جدة، درب الحرمين" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- the font no longer holds up the first paint (page speed, 2026-12-12): text shows in the system font, then swaps -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
   <!-- intro plays once per browser session; ?intro forces it again -->
   <script>try{if(!/[?&]intro\b/.test(location.search)&&(sessionStorage.getItem("k155-intro")||matchMedia("(prefers-reduced-motion: reduce)").matches))document.documentElement.classList.add("no-intro")}catch(e){}</script>
-  <script type="module" crossorigin src="./assets/index-DDZPUS8w.js"></script>
+  <script type="module" crossorigin src="./assets/index-hJGPVkXb.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/three.module-BkGbL8XW.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-DIICI1DC.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-D_AkWjS_.css">
 </head>
 <body>
   <div class="intro" id="intro">
